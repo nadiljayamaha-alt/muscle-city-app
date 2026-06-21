@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Muscle City 24/7 — Member App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #D42027;
+      --red-dark: #a8181e;
+      --bg: #0d0d0d;
+      --card: #181818;
+      --card2: #222;
+      --border: #2e2e2e;
+      --text: #ffffff;
+      --muted: #888;
+      --nav-h: 68px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #0d0d0d;
+      padding: 14px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-logo { height: 30px; object-fit: contain; }
+    .header-logo-fallback {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .header-location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card2);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .header-location strong { color: var(--text); }
+
+    /* ── Screens ── */
+    .screen { display: none; padding-bottom: calc(var(--nav-h) + 20px); }
+    .screen.active { display: block; }
+
+    /* ── Bottom Nav ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: var(--nav-h);
+      background: #111;
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 200;
+    }
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s;
+      padding: 8px 0;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-btn.active { color: var(--red); }
+    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn span { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* ── Utility ── */
+    .red-line { width: 32px; height: 3px; background: var(--red); border-radius: 2px; margin-bottom: 10px; }
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+    .p16 { padding: 16px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-green { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+    .badge-yellow { background: rgba(234,179,8,0.12); color: #eab308; border: 1px solid rgba(234,179,8,0.2); }
+    .badge-red { background: rgba(212,32,39,0.12); color: var(--red); border: 1px solid rgba(212,32,39,0.2); }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn-red:active { background: var(--red-dark); transform: scale(0.97); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ── Stats Row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-number.red { color: var(--red); }
+    .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 4px; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1c1c1c;
+      border: 1px solid var(--red);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ══════════════════════════════════════
+       HOME SCREEN
+    ══════════════════════════════════════ */
+    .home-hero {
+      background: linear-gradient(175deg, rgba(180,15,20,0.14) 0%, transparent 60%);
+      padding: 22px 16px 4px;
+    }
+    .greeting-eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--red);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .greeting-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+
+    .class-card-mini {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .class-card-mini:active { border-color: var(--red); }
+    .mini-time { min-width: 50px; text-align: center; }
+    .mini-time-num { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; line-height: 1; }
+    .mini-time-ampm { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .mini-vline { width: 1px; height: 36px; background: var(--border); }
+    .mini-info { flex: 1; min-width: 0; }
+    .mini-class-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-class-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .announce-item {
+      background: var(--card);
+      border-left: 3px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .announce-title { font-weight: 600; font-size: 14px; }
+    .announce-body { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+    .promo-banner {
+      background: linear-gradient(135deg, #C41A1F 0%, #7a0c0f 100%);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin: 0 16px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: opacity 0.15s;
+    }
+    .promo-banner:active { opacity: 0.9; }
+    .promo-title { font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
+    .promo-sub { font-size: 12px; opacity: 0.8; margin-top: 5px; }
+
+    /* ══════════════════════════════════════
+       CLASSES SCREEN
+    ══════════════════════════════════════ */
+    .day-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 16px 0;
+      scrollbar-width: none;
+    }
+    .day-scroller::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .day-pill.active { background: var(--red); border-color: var(--red); }
+    .day-name { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .day-pill.active .day-name { color: rgba(255,255,255,0.8); }
+    .day-num { font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 700; line-height: 1; }
+
+    .class-list-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .cl-name { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; }
+    .cl-meta { font-size: 12px; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 0 12px; }
+    .cl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+
+    /* ══════════════════════════════════════
+       REFERRAL SCREEN
+    ══════════════════════════════════════ */
+    .referral-hero {
+      background: linear-gradient(175deg, rgba(180,15,20,0.15) 0%, transparent 60%);
+      padding: 24px 16px 8px;
+      text-align: center;
+    }
+    .streak-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 3px solid var(--red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      box-shadow: 0 0 24px rgba(212,32,39,0.25);
+    }
+    .streak-num { font-family: 'Oswald', sans-serif; font-size: 38px; font-weight: 700; line-height: 1; color: var(--red); }
+    .streak-icon { font-size: 18px; margin-top: 2px; }
+
+    .code-box {
+      background: var(--card);
+      border: 1px dashed var(--red);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 0 16px;
+      text-align: center;
+    }
+    .code-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .code-value { font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: 5px; }
+    .code-hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    .friend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .friend-row:last-child { border-bottom: none; }
+    .friend-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(212,32,39,0.1);
+      border: 1px solid rgba(212,32,39,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .friend-name { font-weight: 600; font-size: 14px; }
+    .friend-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .friend-reward { margin-left: auto; font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 700; color: var(--red); }
+
+    .step-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(212,32,39,0.1);
+      border: 1px solid rgba(212,32,39,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 13px; line-height: 1.4; }
+
+    /* ══════════════════════════════════════
+       SHOP SCREEN
+    ══════════════════════════════════════ */
+    .shop-tabs {
+      display: flex;
+      gap: 0;
+      margin: 14px 16px 0;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+    .shop-tab {
+      flex: 1;
+      padding: 9px;
+      text-align: center;
+      border-radius: 7px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .shop-tab.active { background: var(--red); color: #fff; }
+
+    .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .product-card:active { border-color: var(--red); }
+    .product-img {
+      height: 110px;
+      background: var(--card2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      border-bottom: 1px solid var(--border);
+    }
+    .product-info { padding: 12px; }
+    .product-name { font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase; line-height: 1.2; }
+    .product-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .product-price { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; color: var(--red); margin-top: 8px; line-height: 1; }
+    .product-add {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .product-add:active { background: var(--red-dark); }
+
+    .cart-icon-wrap { position: relative; display: inline-flex; }
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -6px;
+      background: var(--red);
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header">
+  <img
+    src="https://musclecity247.com.au/wp-content/uploads/2024/11/mc_new_logo_white.png"
+    alt="Muscle City 24/7"
+    class="header-logo"
+    onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block';"
+  >
+  <div id="logo-fallback" class="header-logo-fallback" style="display:none;">MUSCLE CITY 24/7</div>
+  <div class="header-location">
+    <svg width="10" height="13" viewBox="0 0 10 13" fill="currentColor">
+      <path d="M5 0C2.24 0 0 2.24 0 5c0 3.75 5 8 5 8s5-4.25 5-8C10 2.24 7.76 0 5 0Zm0 6.75A1.75 1.75 0 1 1 5 3.25a1.75 1.75 0 0 1 0 3.5Z"/>
+    </svg>
+    <strong>Clyde North</strong>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════
+     HOME
+════════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+  <div class="home-hero">
+    <div class="greeting-eyebrow" id="greeting-eyebrow">Good Morning 🔥</div>
+    <div class="greeting-name">Nadil</div>
+    <div class="member-chip">
+      <div class="chip-dot"></div>
+      <span>Member since Jan 2024 &nbsp;·&nbsp; Clyde North</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number red">12</div>
+        <div class="stat-label">Day Streak 🔥</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">This Month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">420</div>
+        <div class="stat-label">MC Points</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p16">
+    <div class="section-label">Today's Classes</div>
+
+    <div class="class-card-mini" onclick="switchScreen('classes')">
+      <div class="mini-time">
+        <div class="mini-time-num">6:00</div>
+        <div class="mini-time-ampm">AM</div>
+      </div>
+      <div class="mini-vline"></div>
+      <div class="mini-info">
+        <div class="mini-class-name">Reformer Pilates</div>
+        <div class="mini-class-sub">Sarah M. &nbsp;·&nbsp; 45 min</div>
+      </div>
+      <span class="badge badge-green">4 left</span>
+    </div>
+
+    <div class="class-card-mini" onclick="switchScreen('classes')">
+      <div class="mini-time">
+        <div class="mini-time-num">9:30</div>
+        <div class="mini-time-ampm">AM</div>
+      </div>
+      <div class="mini-vline"></div>
+      <div class="mini-info">
+        <div class="mini-class-name">Boxing HIIT</div>
+        <div class="mini-class-sub">James K. &nbsp;·&nbsp; 60 min</div>
+      </div>
+      <span class="badge badge-yellow">2 left</span>
+    </div>
+
+    <div class="class-card-mini" onclick="switchScreen('classes')">
+      <div class="mini-time">
+        <div class="mini-time-num">5:30</div>
+        <div class="mini-time-ampm">PM</div>
+      </div>
+      <div class="mini-vline"></div>
+      <div class="mini-info">
+        <div class="mini-class-name">Strength & Power</div>
+        <div class="mini-class-sub">Coach T. &nbsp;·&nbsp; 50 min</div>
+      </div>
+      <span class="badge badge-red">Full</span>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Announcements</div>
+
+    <div class="announce-item">
+      <div class="announce-title">New Pin-Load Leg Extension 🦵</div>
+      <div class="announce-body">Brand new machine arriving next week at Clyde North. Legs day just got an upgrade.</div>
+    </div>
+    <div class="announce-item">
+      <div class="announce-title">🔥 RYSE Loaded Pre now in stock</div>
+      <div class="announce-body">300mg caffeine, nootropics, clinically dosed. Grab yours from the front shop.</div>
+    </div>
+    <div class="announce-item">
+      <div class="announce-title">MC Tees Restocked 👕</div>
+      <div class="announce-body">New black/red tees back in. Comfort fit, built for training. Limited sizes.</div>
+    </div>
+  </div>
+
+  <div class="promo-banner" onclick="switchScreen('referral')">
+    <div>
+      <div class="promo-title">Refer a Mate.<br>Get Rewarded.</div>
+      <div class="promo-sub">Share your code — you both win 🤝</div>
+    </div>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+      <path d="M9 18l6-6-6-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     CLASSES
+════════════════════════════════════════ -->
+<div id="screen-classes" class="screen">
+  <div class="p16" style="padding-bottom:0">
+    <div class="red-line"></div>
+    <div class="section-title">Book a Class</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:5px;">Clyde North &nbsp;·&nbsp; June 2026</p>
+  </div>
+
+  <!-- Day selector -->
+  <div class="day-scroller">
+    <div class="day-pill active" onclick="selectDay(this)">
+      <span class="day-name">Sun</span><span class="day-num">21</span>
+    </div>
+    <div class="day-pill" onclick="selectDay(this)">
+      <span class="day-name">Mon</span><span class="day-num">22</span>
+    </div>
+    <div class="day-pill" onclick="selectDay(this)">
+      <span class="day-name">Tue</span><span class="day-num">23</span>
+    </div>
+    <div class="day-pill" onclick="selectDay(this)">
+      <span class="day-name">Wed</span><span class="day-num">24</span>
+    </div>
+    <div class="day-pill" onclick="selectDay(this)">
+      <span class="day-name">Thu</span><span class="day-num">25</span>
+    </div>
+    <div class="day-pill" onclick="selectDay(this)">
+      <span class="day-name">Fri</span><span class="day-num">26</span>
+    </div>
+    <div class="day-pill" onclick="selectDay(this)">
+      <span class="day-name">Sat</span><span class="day-num">27</span>
+    </div>
+  </div>
+
+  <div class="p16" style="padding-top:16px;">
+    <div class="section-label">Group Classes</div>
+
+    <div class="class-list-row">
+      <div>
+        <div class="cl-name">Reformer Pilates</div>
+        <div class="cl-meta"><span>⏰ 6:00 AM</span><span>⏱ 45 min</span><span>👤 Sarah M.</span></div>
+        <span class="badge badge-green" style="margin-top:7px;">4 spots left</span>
+      </div>
+      <div class="cl-right">
+        <button class="btn-red" onclick="bookClass(this)">Book</button>
+      </div>
+    </div>
+
+    <div class="class-list-row">
+      <div>
+        <div class="cl-name">Boxing HIIT</div>
+        <div class="cl-meta"><span>⏰ 9:30 AM</span><span>⏱ 60 min</span><span>👤 James K.</span></div>
+        <span class="badge badge-yellow" style="margin-top:7px;">2 spots left</span>
+      </div>
+      <div class="cl-right">
+        <button class="btn-red" onclick="bookClass(this)">Book</button>
+      </div>
+    </div>
+
+    <div class="class-list-row">
+      <div>
+        <div class="cl-name">Strength & Power</div>
+        <div class="cl-meta"><span>⏰ 5:30 PM</span><span>⏱ 50 min</span><span>👤 Coach T.</span></div>
+        <span class="badge badge-red" style="margin-top:7px;">Full</span>
+      </div>
+      <div class="cl-right">
+        <button class="btn-ghost" onclick="joinWaitlist(this)">Waitlist</button>
+      </div>
+    </div>
+
+    <div class="class-list-row">
+      <div>
+        <div class="cl-name">Spin & Cycle</div>
+        <div class="cl-meta"><span>⏰ 6:30 PM</span><span>⏱ 45 min</span><span>👤 Mia C.</span></div>
+        <span class="badge badge-green" style="margin-top:7px;">8 spots left</span>
+      </div>
+      <div class="cl-right">
+        <button class="btn-red" onclick="bookClass(this)">Book</button>
+      </div>
+    </div>
+
+    <div class="class-list-row">
+      <div>
+        <div class="cl-name">Ladies Circuit</div>
+        <div class="cl-meta"><span>⏰ 7:00 PM</span><span>⏱ 40 min</span><span>👤 Emma R.</span></div>
+        <span class="badge badge-green" style="margin-top:7px;">6 spots left</span>
+      </div>
+      <div class="cl-right">
+        <button class="btn-red" onclick="bookClass(this)">Book</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Personal Training</div>
+
+    <div class="class-list-row">
+      <div>
+        <div class="cl-name">1-on-1 PT Session</div>
+        <div class="cl-meta"><span>⏰ Flexible</span><span>⏱ 60 min</span></div>
+        <span class="badge badge-green" style="margin-top:7px;">Available</span>
+      </div>
+      <div class="cl-right">
+        <button class="btn-red" onclick="bookClass(this)">Book</button>
+      </div>
+    </div>
+
+    <div class="class-list-row">
+      <div>
+        <div class="cl-name">Program Design</div>
+        <div class="cl-meta"><span>⏰ Flexible</span><span>⏱ 90 min</span></div>
+        <span class="badge badge-green" style="margin-top:7px;">Available</span>
+      </div>
+      <div class="cl-right">
+        <button class="btn-red" onclick="bookClass(this)">Book</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     REFERRAL / REWARDS
+════════════════════════════════════════ -->
+<div id="screen-referral" class="screen">
+  <div class="referral-hero">
+    <div class="red-line" style="margin:0 auto 10px;"></div>
+    <div class="section-title">Refer &amp; Earn</div>
+    <p style="font-size:13px;color:var(--muted);margin:4px 0 20px;">Bring a mate to Muscle City. You both win.</p>
+
+    <div class="streak-ring">
+      <div class="streak-num">12</div>
+      <div class="streak-icon">🔥</div>
+    </div>
+    <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Day Streak</div>
+    <div style="font-size:12px;color:var(--muted);margin:3px 0 24px;">3 more days to unlock a reward</div>
+  </div>
+
+  <div class="p16" style="padding-top:0;">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number red">3</div>
+        <div class="stat-label">Mates Referred</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">420</div>
+        <div class="stat-label">MC Points</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number red">$45</div>
+        <div class="stat-label">Credit Earned</div>
+      </div>
+    </div>
+
+    <!-- Code box -->
+    <div class="code-box">
+      <div class="code-label">Your Referral Code</div>
+      <div class="code-value" id="ref-code">NADIL15</div>
+      <div class="code-hint">Mate gets 1 week free &nbsp;·&nbsp; You earn $15 credit</div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="btn-red" style="flex:1;padding:11px;" onclick="copyCode()">📋 Copy Code</button>
+        <button class="btn-ghost" style="flex:1;padding:11px;" onclick="showToast('Share link copied! 🔗')">🔗 Share</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">Friends You've Referred</div>
+
+    <div class="friend-row">
+      <div class="friend-avatar">MK</div>
+      <div>
+        <div class="friend-name">Marcus K.</div>
+        <div class="friend-date">Joined Apr 2026 · Clyde North</div>
+      </div>
+      <div class="friend-reward">+$15</div>
+    </div>
+    <div class="friend-row">
+      <div class="friend-avatar">JT</div>
+      <div>
+        <div class="friend-name">Jess T.</div>
+        <div class="friend-date">Joined Feb 2026 · Clyde North</div>
+      </div>
+      <div class="friend-reward">+$15</div>
+    </div>
+    <div class="friend-row">
+      <div class="friend-avatar">RP</div>
+      <div>
+        <div class="friend-name">Ryan P.</div>
+        <div class="friend-date">Joined Jan 2026 · Mt Waverley</div>
+      </div>
+      <div class="friend-reward">+$15</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-label">How It Works</div>
+
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-text">Share your unique code with a mate</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-text">They sign up and get their first week free</div>
+    </div>
+    <div class="step-row" style="margin-bottom:0;">
+      <div class="step-num">3</div>
+      <div class="step-text">You earn $15 credit — no cap on referrals</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SHOP
+════════════════════════════════════════ -->
+<div id="screen-shop" class="screen">
+  <div class="p16" style="padding-bottom:0;">
+    <div class="red-line"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="section-title">MC Shop</div>
+      <div class="cart-icon-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="cart-badge" id="cart-badge">0</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:5px;">Supplements, apparel &amp; merch</p>
+  </div>
+
+  <div class="shop-tabs">
+    <button class="shop-tab active" onclick="filterShop('all',this)">All</button>
+    <button class="shop-tab" onclick="filterShop('supps',this)">Supps</button>
+    <button class="shop-tab" onclick="filterShop('apparel',this)">Apparel</button>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card" data-cat="supps">
+      <div class="product-img">💪</div>
+      <div class="product-info">
+        <div class="product-name">RYSE Loaded Pre</div>
+        <div class="product-sub">300mg Caffeine · 25 serves</div>
+        <div class="product-price">$59.95</div>
+        <button class="product-add" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="supps">
+      <div class="product-img">🥛</div>
+      <div class="product-info">
+        <div class="product-name">Whey Protein</div>
+        <div class="product-sub">Choc Fudge · 2kg</div>
+        <div class="product-price">$79.95</div>
+        <button class="product-add" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="supps">
+      <div class="product-img">⚡</div>
+      <div class="product-info">
+        <div class="product-name">Evolve BCAAs</div>
+        <div class="product-sub">Watermelon · 30 serves</div>
+        <div class="product-price">$44.95</div>
+        <button class="product-add" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="supps">
+      <div class="product-img">🔥</div>
+      <div class="product-info">
+        <div class="product-name">Shred Burner</div>
+        <div class="product-sub">90 capsules</div>
+        <div class="product-price">$69.95</div>
+        <button class="product-add" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="apparel">
+      <div class="product-img">👕</div>
+      <div class="product-info">
+        <div class="product-name">MC Tee</div>
+        <div class="product-sub">Black / Red · S–XL</div>
+        <div class="product-price">$39.95</div>
+        <button class="product-add" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="apparel">
+      <div class="product-img">🩳</div>
+      <div class="product-info">
+        <div class="product-name">MC Shorts</div>
+        <div class="product-sub">Training · S–XL</div>
+        <div class="product-price">$54.95</div>
+        <button class="product-add" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="apparel">
+      <div class="product-img">🎒</div>
+      <div class="product-info">
+        <div class="product-name">MC Gym Bag</div>
+        <div class="product-sub">30L · Black</div>
+        <div class="product-price">$69.95</div>
+        <button class="product-add" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="apparel">
+      <div class="product-img">🥤</div>
+      <div class="product-info">
+        <div class="product-name">MC Shaker</div>
+        <div class="product-sub">700ml · Blender Ball</div>
+        <div class="product-price">$19.95</div>
+        <button class="product-add" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Bottom Nav ── -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchScreen('home')" id="nav-home">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Home</span>
+  </button>
+  <button class="nav-btn" onclick="switchScreen('classes')" id="nav-classes">
+    <svg viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/>
+      <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+    <span>Classes</span>
+  </button>
+  <button class="nav-btn" onclick="switchScreen('referral')" id="nav-referral">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span>Refer</span>
+  </button>
+  <button class="nav-btn" onclick="switchScreen('shop')" id="nav-shop">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Shop</span>
+  </button>
+</nav>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Dynamic greeting
+  (function() {
+    var h = new Date().getHours();
+    var label = h < 12 ? 'Good Morning 🔥' : h < 17 ? 'Good Afternoon ☀️' : 'Good Evening 💪';
+    document.getElementById('greeting-eyebrow').textContent = label;
+  })();
+
+  var cartCount = 0;
+
+  function switchScreen(name) {
+    document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+    document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('screen-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function selectDay(el) {
+    document.querySelectorAll('.day-pill').forEach(function(d) { d.classList.remove('active'); });
+    el.classList.add('active');
+  }
+
+  function bookClass(btn) {
+    btn.textContent = '✓ Booked';
+    btn.style.background = '#16a34a';
+    btn.disabled = true;
+    showToast('Class booked! See you there 💪');
+  }
+
+  function joinWaitlist(btn) {
+    btn.textContent = 'On List ✓';
+    btn.style.borderColor = 'var(--red)';
+    btn.style.color = 'var(--red)';
+    btn.disabled = true;
+    showToast("You're on the waitlist!");
+  }
+
+  function copyCode() {
+    var code = document.getElementById('ref-code').textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).catch(function(){});
+    }
+    showToast('Code copied: ' + code + ' 📋');
+  }
+
+  function addToCart(btn) {
+    cartCount++;
+    var badge = document.getElementById('cart-badge');
+    badge.textContent = cartCount;
+    badge.style.display = 'flex';
+    var orig = btn.textContent;
+    btn.textContent = '✓ Added';
+    btn.style.background = '#16a34a';
+    setTimeout(function() {
+      btn.textContent = orig;
+      btn.style.background = 'var(--red)';
+    }, 1800);
+    showToast('Added to cart 🛒');
+  }
+
+  function filterShop(cat, tabEl) {
+    document.querySelectorAll('.shop-tab').forEach(function(t) { t.classList.remove('active'); });
+    tabEl.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(function(card) {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2600);
+  }
+</script>
+</body>
+</html>
